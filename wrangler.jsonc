@@ -3,8 +3,7 @@
   "name": "milebah",
   "compatibility_date": "2026-12-16",
   "assets": {
-    "directory": "./out",
-    "binding": "ASSETS"
+    "directory": "./out"
   },
   "observability": {
     "enabled": true

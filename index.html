@@ -27,7 +27,64 @@
 @media(max-width:900px){.wrap,.header-inner{width:calc(100% - 44px)}.hero{gap:20px;min-height:570px}.hero-visual{height:430px}.phone{width:100px;height:184px}.phone:nth-child(2){width:116px;height:214px}.services-grid{gap:10px}.service-visual{height:155px}.service-body{padding:18px}.work-layout{gap:30px}.board-card img{height:155px}.board-card:nth-child(2) img{height:185px}.audience-card{height:240px}.founders{gap:35px}.founder-photo{height:330px}}
 @media(max-width:650px){.topline{font-size:7px;letter-spacing:.12em}.header{height:68px}.wrap,.header-inner{width:calc(100% - 36px)}.brand-mark{width:33px;height:33px}.brand-name{font-size:17px}.menu{display:block}.nav{display:none;position:absolute;top:68px;left:0;right:0;padding:20px 22px 24px;background:var(--paper);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:19px}.nav.open{display:flex}.nav .nav-cta{width:100%}.hero{grid-template-columns:1fr;padding:48px 0 55px;gap:25px}.hero h1{font-size:clamp(50px,13.5vw,68px)}.hero-copy{font-size:14px}.hero-visual{height:365px;margin:0 4px}.visual-backdrop{inset:15px 20px 18px 22px;border-top-right-radius:80px}.visual-tag{left:34px;top:30px;font-size:7px}.phone-stack{left:-5px;bottom:0;gap:6px}.phone{width:88px;height:158px;border-width:4px;border-radius:14px}.phone:nth-child(2){width:101px;height:183px}.phone-copy{padding:5px}.phone-copy b{font-size:7px}.phone-copy small{font-size:6px}.visual-note{max-width:145px;padding:12px;bottom:9px}.visual-note strong{font-size:16px}.visual-note span{font-size:8px}.floating-label{top:4px;padding:9px 11px}.floating-label b{font-size:14px}.floating-label span{font-size:7px}.hero-actions{gap:16px;flex-wrap:wrap}.hero-proof{margin-top:27px}.ticker{padding:14px 0}.ticker-track{font-size:15px;gap:24px}.ticker-track span{gap:24px}.section{padding:76px 0}.section-head{display:block;margin-bottom:30px}.section h2{font-size:43px}.section-intro{margin-top:16px}.services-grid{grid-template-columns:1fr;gap:13px}.service{min-height:0}.service-visual{height:190px}.service-body{padding:20px}.service-body h3{font-size:24px}.work-layout{grid-template-columns:1fr;gap:27px}.work-copy h2{font-size:45px}.content-board{gap:9px}.board-card img{height:155px}.board-card:nth-child(2) img{height:180px}.board-card:nth-child(2){margin-top:24px}.board-card:nth-child(3){margin-top:-12px}.board-caption b{font-size:16px}.audience-grid{grid-template-columns:1fr 1fr;gap:9px}.audience-card{height:205px}.audience-label{left:12px;bottom:13px}.audience-label b{font-size:19px}.audience-note{line-height:1.6}.steps{grid-template-columns:1fr 1fr;row-gap:20px}.step{min-height:170px;margin-right:13px;padding:20px 12px 0 0}.step:nth-child(2){border-right:0;margin:0}.step h3{font-size:21px;margin-top:18px}.founders{grid-template-columns:1fr;gap:25px}.founder-photo{height:300px}.founder-copy h2{font-size:45px}.founder-names{gap:23px}.founder-names b{font-size:18px}.contact{padding:68px 0}.contact-inner{grid-template-columns:1fr;gap:20px}.contact h2{font-size:49px}.footer-top,.footer-bottom{align-items:flex-start;flex-direction:column}.footer-links{flex-wrap:wrap;gap:15px}.footer-bottom{gap:10px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
-</style>
+
+/* Motion and dimensional details */
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+:root{--ease-out:cubic-bezier(.2,.75,.25,1)}
+.hero-visual{perspective:1100px;transform-style:preserve-3d}
+.visual-backdrop{transform:translateZ(-22px);transition:transform 1.1s var(--ease-out),border-radius .8s}
+.hero-visual:hover .visual-backdrop{transform:translateZ(-8px) scale(1.015)}
+.phone-stack{transform-style:preserve-3d;perspective:900px}
+.phone{transform:rotateY(-13deg) rotateX(4deg) translateZ(18px);transition:transform .75s var(--ease-out),box-shadow .75s;box-shadow:0 20px 42px #24372d2b}
+.phone:nth-child(2){transform:rotateY(12deg) rotateX(-3deg) translateZ(42px)}
+.hero-visual:hover .phone:first-child{transform:rotateY(-18deg) rotateX(5deg) translate3d(-4px,-7px,28px)}
+.hero-visual:hover .phone:nth-child(2){transform:rotateY(17deg) rotateX(-5deg) translate3d(5px,-10px,58px)}
+.floating-label{animation:labelFloat 5.8s ease-in-out infinite}
+.visual-note{animation:noteFloat 7s ease-in-out infinite}
+@keyframes labelFloat{0%,100%{transform:translateY(0) rotate(1deg)}50%{transform:translateY(-9px) rotate(-1deg)}}
+@keyframes noteFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+.service,.board-card,.audience-card{transform-style:preserve-3d;will-change:transform;transition:transform .65s var(--ease-out),box-shadow .65s}
+.service:hover{transform:translateY(-8px) rotateX(1.5deg);box-shadow:0 24px 55px #26352f16}
+.service-visual img,.board-card img,.audience-card img{transition:transform 1.1s var(--ease-out),filter .7s}
+.service:hover .service-visual img{transform:scale(1.075)}
+.board-card:hover{transform:translateY(-9px) rotate(-1deg);box-shadow:0 24px 55px #26352f18}
+.audience-card:hover{transform:translateY(-7px) scale(1.012)}
+.reveal{transition:opacity .85s var(--ease-out),transform .85s var(--ease-out),filter .85s;filter:blur(3px)}
+.reveal.visible{filter:blur(0)}
+.human-section{background:linear-gradient(135deg,#eef1eb 0%,#f7f6f1 55%,#f2e8e1 100%);overflow:hidden}
+.human-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+.human-copy h2{font:500 clamp(43px,5vw,65px)/1.03 var(--serif);letter-spacing:-.045em;margin:15px 0 20px;max-width:510px}
+.human-copy h2 em{color:var(--blue);font-style:italic}
+.human-copy p{font-size:13px;line-height:1.9;color:var(--muted);max-width:450px}
+.human-link{display:inline-flex;margin-top:16px;gap:16px}
+.human-stage{height:440px;position:relative;perspective:1200px;transform-style:preserve-3d;display:grid;place-items:center;transition:transform .25s ease-out}
+.stage-glow{position:absolute;width:310px;height:310px;border-radius:50%;background:radial-gradient(circle,#d6e2d9 0%,#d6e2d900 70%);filter:blur(8px);animation:glowPulse 6s ease-in-out infinite}
+@keyframes glowPulse{0%,100%{transform:scale(.9);opacity:.7}50%{transform:scale(1.12);opacity:1}}
+.stage-orbit{position:absolute;width:390px;height:180px;border:1px solid #6d91a055;border-radius:50%;transform:rotate(-28deg);animation:orbitSpin 22s linear infinite}
+.orbit-two{width:340px;height:240px;border-color:#d98e8366;transform:rotate(48deg);animation-direction:reverse;animation-duration:28s}
+@keyframes orbitSpin{to{rotate:360deg}}
+.stage-card{position:absolute;width:270px;min-height:220px;padding:27px 28px;border:1px solid #ffffffb8;border-radius:5px;background:linear-gradient(145deg,#fffefaed,#ffffffa8);box-shadow:0 28px 65px #34473d20;backdrop-filter:blur(12px);display:flex;flex-direction:column;justify-content:space-between;transform-style:preserve-3d}
+.stage-card-back{transform:translate(-65px,-34px) rotate(-9deg) rotateY(12deg);background:linear-gradient(145deg,#dce7dfed,#f8f7f1e8);animation:cardBackFloat 7s ease-in-out infinite}
+.stage-card-front{transform:translate(53px,32px) rotate(6deg) rotateY(-12deg);animation:cardFrontFloat 6s ease-in-out infinite}
+@keyframes cardBackFloat{0%,100%{translate:0 0}50%{translate:-4px -10px}}
+@keyframes cardFrontFloat{0%,100%{translate:0 0}50%{translate:5px 9px}}
+.stage-index{font-size:8px;letter-spacing:.18em;color:var(--blue);font-weight:700}
+.stage-card b{font:500 31px/1.02 var(--serif);letter-spacing:-.025em;color:var(--ink)}
+.stage-card small{font-size:10px;color:var(--muted);line-height:1.6;max-width:190px}
+.stage-signature{display:flex;align-items:center;gap:7px;margin-top:20px}
+.stage-signature i{width:23px;height:23px;display:grid;place-items:center;border-radius:50%;font:italic 13px var(--serif);background:var(--sage);color:var(--ink)}
+.stage-signature i+i{background:var(--rose);margin-left:-12px}
+.stage-signature span{font-size:7px;letter-spacing:.13em;color:var(--muted);margin-left:4px}
+.stage-float{position:absolute;right:1%;top:13%;width:88px;height:88px;border-radius:50%;background:var(--rose);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 14px 30px #d98e8345;transform:translateZ(75px);animation:badgeBob 5s ease-in-out infinite}
+.stage-float span{font-size:18px}.stage-float b{font:500 12px/1.05 var(--serif);margin-top:4px}
+@keyframes badgeBob{0%,100%{translate:0 0;rotate:5deg}50%{translate:0 -12px;rotate:-5deg}}
+.trust-points{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:55px;padding-top:28px;border-top:1px solid #26352f22}
+.trust-point span{font-size:9px;letter-spacing:.16em;color:var(--rose)}
+.trust-point b{display:block;font:500 21px var(--serif);margin:12px 0 7px;color:var(--ink)}
+.trust-point p{font-size:11px;line-height:1.75;color:var(--muted);max-width:270px;margin:0}
+@media(max-width:650px){.human-grid{grid-template-columns:1fr;gap:25px}.human-stage{height:360px;margin:0 -8px}.stage-card{width:220px;min-height:190px;padding:21px}.stage-card-back{transform:translate(-43px,-23px) rotate(-9deg) rotateY(12deg)}.stage-card-front{transform:translate(36px,22px) rotate(6deg) rotateY(-12deg)}.stage-card b{font-size:27px}.stage-orbit{width:310px;height:145px}.orbit-two{width:280px;height:195px}.stage-float{right:2%;top:8%;width:72px;height:72px}.trust-points{grid-template-columns:1fr;gap:20px;margin-top:35px}.trust-point{display:grid;grid-template-columns:35px 1fr;column-gap:10px}.trust-point span{grid-row:span 2}.trust-point b{margin:0 0 5px}.trust-point p{max-width:none}.phone,.phone:nth-child(2){transform:none}.human-copy h2{font-size:45px}}
+@media(prefers-reduced-motion:reduce){.floating-label,.visual-note,.stage-glow,.stage-orbit,.stage-card,.stage-float{animation:none!important}.phone,.hero-visual,.human-stage{transform:none!important}}
+\n</style>
 </head>
 <body>
 <div class="topline">MILEBAH CREATIVE STUDIO <b>✳</b> SOCIAL MEDIA · CONTENT · CREATIVE</div>
@@ -72,7 +129,22 @@
 <div class="step reveal"><small>STEP 04</small><h3>Approve</h3><p>We review first. You approve the exact final version before any publishing action.</p></div>
 </div></div></section>
 <section class="section wrap" id="founders"><div class="founders"><div class="founder-photo reveal"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=85" alt="Creative team collaborating around a table"><span>Two founders. One creative vision.</span></div><div class="founder-copy reveal"><div class="kicker">05 / Meet the studio</div><h2>Different perspectives.<br>One shared direction.</h2><p>MILEBAH is an independent creative studio founded by Minka Mileva and Youssouf Bah. We bring our perspectives together to help businesses communicate with more clarity, creativity and consistency.</p><p>We believe good social media starts with understanding the business behind the account — and treating every piece of content as part of a bigger story.</p><div class="founder-names"><div><b>Minka Mileva</b><small>CO-FOUNDER</small></div><div><b>Youssouf Bah</b><small>CO-FOUNDER</small></div></div></div></div></section>
-<section class="contact" id="contact"><div class="wrap contact-inner"><div class="reveal"><div class="kicker">06 / Start a conversation</div><h2>Let's make your<br>social presence make sense.</h2><p>Tell us about your business, what you want to improve and where you want your brand to go.</p></div><div class="contact-panel reveal"><h3>Have a business in mind?</h3><p>We are preparing our direct contact channels ahead of the studio's public launch. Contact details will appear here once confirmed.</p><div class="contact-status">MILEBAH CREATIVE STUDIO · CONTACT DETAILS COMING SOON</div></div></div></section>
+
+<section class="human-section section" id="the-way-we-work"><div class="wrap human-grid">
+  <div class="human-copy reveal"><div class="kicker">A more personal kind of creative partnership</div><h2>Good work starts with <em>good people.</em></h2><p>We take time to understand the people behind your business — what makes you different, who you want to reach and what you want your social presence to do.</p><p>You work with a founder-led studio, not a faceless content factory. We keep communication clear, explain our thinking and bring you into the decisions that matter.</p><a class="plain-link human-link" href="#contact">Let's talk about your business <span>↗</span></a></div>
+  <div class="human-stage reveal" data-tilt>
+    <div class="stage-orbit orbit-one"></div><div class="stage-orbit orbit-two"></div><div class="stage-glow"></div>
+    <div class="stage-card stage-card-back"><span class="stage-index">01 / LISTEN</span><b>Understand<br>your world.</b><small>Your business. Your people. Your goals.</small></div>
+    <div class="stage-card stage-card-front"><span class="stage-index">02 / CREATE TOGETHER</span><b>Make every<br>piece count.</b><small>Thoughtful ideas, clear feedback, better direction.</small><div class="stage-signature"><i>M</i><i>B</i><span>MILEBAH · CREATIVE STUDIO</span></div></div>
+    <div class="stage-float"><span>✳</span><b>Human<br>by design.</b></div>
+  </div>
+</div>
+<div class="wrap trust-points">
+  <article class="trust-point reveal"><span>01</span><b>Direct collaboration</b><p>Speak with the people shaping the work and making the creative decisions.</p></article>
+  <article class="trust-point reveal"><span>02</span><b>Clear at every step</b><p>Know what we're planning, what we're creating and what needs your input.</p></article>
+  <article class="trust-point reveal"><span>03</span><b>Your approval matters</b><p>You review the exact final content before any publishing action is considered.</p></article>
+</div></section>
+\n<section class="contact" id="contact"><div class="wrap contact-inner"><div class="reveal"><div class="kicker">06 / Start a conversation</div><h2>Let's make your<br>social presence make sense.</h2><p>Tell us about your business, what you want to improve and where you want your brand to go.</p></div><div class="contact-panel reveal"><h3>Have a business in mind?</h3><p>We are preparing our direct contact channels ahead of the studio's public launch. Contact details will appear here once confirmed.</p><div class="contact-status">MILEBAH CREATIVE STUDIO · CONTACT DETAILS COMING SOON</div></div></div></section>
 </main>
 <footer class="footer"><div class="wrap"><div class="footer-top"><a href="#top" class="footer-logo">MILEBAH<small>CREATIVE STUDIO</small></a><div class="footer-links"><a href="#services">Services</a><a href="#who">Who we help</a><a href="#approach">Our process</a><a href="#founders">Studio</a><a href="#contact">Contact</a></div></div><div class="footer-bottom"><span>Two Founders. One Creative Vision.</span><span>© <span id="year"></span> MILEBAH Creative Studio</span></div></div></footer>
 <script>
@@ -82,6 +154,16 @@ nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classLi
 document.getElementById('year').textContent=new Date().getFullYear();
 const items=document.querySelectorAll('.reveal');
 if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.1});items.forEach(el=>observer.observe(el));}else{items.forEach(el=>el.classList.add('visible'));}
-</script>
+
+/* Subtle pointer depth on the dimensional studio panel */
+const tiltPanel=document.querySelector('[data-tilt]');
+if(tiltPanel && window.matchMedia('(hover:hover) and (pointer:fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  tiltPanel.addEventListener('pointermove',e=>{
+    const r=tiltPanel.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    tiltPanel.style.transform='rotateX('+(-y*5)+'deg) rotateY('+(x*6)+'deg)';
+  });
+  tiltPanel.addEventListener('pointerleave',()=>{tiltPanel.style.transform='rotateX(0) rotateY(0)';});
+}
+\n</script>
 </body>
 </html>

@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --mb-bg: #07070c;
+  --mb-bg-soft: #0b0b12;
+  --mb-card: #11111a;
+  --mb-card-raised: #171722;
+  --mb-text: #f3f2fa;
+  --mb-muted: #a3a2b8;
+  --mb-violet: #7c5cff;
+  --mb-violet-soft: rgba(124, 92, 255, 0.18);
+  --mb-lime: #c6ff3d;
+  --mb-border: rgba(255, 255, 255, 0.08);
+  --mb-border-strong: rgba(255, 255, 255, 0.14);
+  --mb-font-display: "Clash Display", "Sora", "Arial", sans-serif;
+  --mb-font-body: "Inter", "Arial", sans-serif;
+  --mb-container: 1240px;
+  --mb-gutter: clamp(20px, 4vw, 56px);
+  --mb-radius-sm: 14px;
+  --mb-radius-md: 22px;
+  --mb-radius-lg: 30px;
+  --mb-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --color-background: var(--mb-bg);
+  --color-foreground: var(--mb-text);
+  --color-card: var(--mb-card);
+  --color-violet: var(--mb-violet);
+  --color-lime: var(--mb-lime);
+  --font-sans: var(--mb-font-body);
+  --font-display: var(--mb-font-display);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+  background: var(--mb-bg);
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background: var(--mb-bg);
+  color: var(--mb-text);
+  font-family: var(--mb-font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--mb-lime);
+  outline-offset: 4px;
+}
+
+::selection {
+  color: #fff;
+  background: var(--mb-violet);
+}
+
+.site-container {
+  width: min(var(--mb-container), calc(100% - var(--mb-gutter) * 2));
+  margin-inline: auto;
+}
+
+.ambient-glow {
+  position: absolute;
+  z-index: 0;
+  inset: 0 0 auto;
+  height: min(850px, 100vh);
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 42% 44% at 78% 36%, rgba(124, 92, 255, 0.2), transparent 72%),
+    radial-gradient(ellipse 28% 30% at 12% 4%, rgba(124, 92, 255, 0.08), transparent 74%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
